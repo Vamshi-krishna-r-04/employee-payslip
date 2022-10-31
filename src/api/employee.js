@@ -1,4 +1,5 @@
 import { createSlice } from '@reduxjs/toolkit';
+import React from 'react'
 import { configureStore } from '@reduxjs/toolkit'
 import axios from 'axios'
 import { message } from 'antd';
@@ -52,6 +53,11 @@ export const employeeSlice = createSlice({
       state.loading = true
       state.employee = true
       state.activeTab = "1"
+    },
+
+    getemployeeactive: state =>{
+      state.loading = true
+
     },
 
     getlogin: state=>{
@@ -111,43 +117,74 @@ export const employeeSlice = createSlice({
       state.activeTab = "7"
     },
 
+    getFinish:state=>{
+      state.loading = true
+      state.employee = true
+      state.login= false
+      state.personal = false
+      state.education = false
+      state.experience = false
+      state.bank = false
+      state.salary = false
+      state.activeTab = "1"
+
+    },
+
     employeeInfo:(state,{payload}) =>{
-      state.loading = false
+      state.loading = true
       state.employee_data = payload
     },
 
     loginInfo:(state,{payload}) =>{
-      state.loading = false
+      state.loading = true
       state.login_data = payload
     },
 
     personalInfo:(state,{payload}) =>{
-      state.loading = false
+      state.loading = true
       state.personal_data = payload
     },
 
     educationInfo:(state,{payload}) =>{
-      state.loading = false
+      console.log(payload)
+      state.loading = true
       state.education_data = payload
     },
 
     experienceInfo:(state,{payload}) =>{
-      state.loading = false
+      state.loading = true
       state.experience_data = payload
     },
 
     bankInfo:(state,{payload})=>{
-      state.loading = false
+      state.loading = true
       state.bank_data = payload
     },
     salaryInfo:(state,{payload})=>{
-      state.loading = false
+      state.loading = true
       state.salary_data = payload
     },
 
+    getAll_employee_success: (state, {payload})  =>{
 
+      state.loading = false
+      state.all_employee = payload.employee
+
+  },
+  get_employee_Failure: (state) => {
+
+    state.loading = false
+    state.hasError = true
+  },
+  
+  getCurrentSuccess: (state, {payload}) =>{
+    state.loading = false
+    state.current_employee = payload.employee
+
+},
 
     getAuthenticate: (state, {payload}) =>{
+      console.log(payload)
        state.loading = false;
        state.isAuthenticate = true 
        state.user = payload.employee
@@ -176,8 +213,8 @@ export const employeeSlice = createSlice({
 })
 
 
-export const {getemployee,getlogin,getpersonal,geteducation,getexperience,getbank,getsalary,getAuthenticate,isAuthenticateError,getUserProfile,
-  employeeInfo,loginInfo,personalInfo,experienceInfo,educationInfo,bankInfo,salaryInfo} = 
+export const {getemployee,getlogin,getpersonal,geteducation,getexperience,getbank,getsalary,getFinish,getAuthenticate,isAuthenticateError,getUserProfile,
+  employeeInfo,loginInfo,personalInfo,experienceInfo,educationInfo,bankInfo,salaryInfo,getAll_employee_success,get_employee_Failure,getCurrentSuccess,getemployeeactive} = 
 employeeSlice.actions;
 
 
@@ -200,6 +237,13 @@ export const Createemployee =()=> async dispatch =>{
   }
 }
 
+export const getLoginInfo = (info) => async dispatch =>{
+  try {
+      dispatch(loginInfo(info))       
+  } catch (error) {       
+      console.log(error);
+  }
+}
 
 export const Createlogin =() =>async dispatch =>{
   try{
@@ -207,6 +251,13 @@ export const Createlogin =() =>async dispatch =>{
   }
   catch(error){
     console.log(error)
+  }
+}
+export const getPersonalInfo = (info) => async dispatch =>{
+  try {
+      dispatch(personalInfo(info))       
+  } catch (error) {       
+      console.log(error);
   }
 }
 
@@ -219,6 +270,15 @@ export const Createpersonal = () => async dispatch =>{
   }
 }
 
+export const getEducationInfo = (info) => async dispatch =>{
+  try {
+      dispatch(educationInfo(info))       
+  } catch (error) {       
+      console.log(error);
+  }
+}
+
+
 export const Createeducation = () => async dispatch =>{
   try{
     dispatch(geteducation())
@@ -229,6 +289,14 @@ export const Createeducation = () => async dispatch =>{
 }
 
 
+export const getExperienceInfo = (info) => async dispatch =>{
+  try {
+      dispatch(experienceInfo(info))       
+  } catch (error) {       
+      console.log(error);
+  }
+}
+
 export const Createexperience = () =>async dispatch =>{
   try{
     dispatch(getexperience())
@@ -238,6 +306,13 @@ export const Createexperience = () =>async dispatch =>{
   }
 }
 
+export const getBankInfo = (info) => async dispatch =>{
+  try {
+      dispatch(bankInfo(info))       
+  } catch (error) {       
+      console.log(error);
+  }
+}
 export const Createbank = () => async dispatch =>{
   try{
     dispatch(getbank())
@@ -247,6 +322,13 @@ export const Createbank = () => async dispatch =>{
   }
 }
 
+export const getSalaryInfo = (info) => async dispatch =>{
+  try {
+      dispatch(salaryInfo(info))       
+  } catch (error) {       
+      console.log(error);
+  }
+}
 
 export const Createsalary = () => async dispatch =>{
   try{
@@ -257,19 +339,32 @@ export const Createsalary = () => async dispatch =>{
   }
 }
 
+export const CreateFinish = () => async dispatch =>{
+  try{
+    dispatch(getFinish())
+  }
+  catch(error){
+    console.log(error)
+  }
+}
+
+
+
+
+
 export const fetchAllEmployee = (id) => async dispatch => {
-  // dispatch(getemployee())
+  dispatch(getemployeeactive())
  
   try {
  
    const {data} = await axios.get(keyUri.BACKEND_URI +`/employee`)
    console.log(data);
    
-  //  dispatch(getAll_employee_success(data));
+   dispatch(getAll_employee_success(data));
     
   } catch (error) {
  
-//  dispatch(get_employee_Failure())
+ dispatch(get_employee_Failure())
 
   }
  };
@@ -279,19 +374,19 @@ export const fetchAllEmployee = (id) => async dispatch => {
 
  export const deleteEmployee = (id, employee) => async dispatch => {
 
-  // dispatch(getemployee())
+  dispatch(getemployeeactive())
   const key = 'create';
   message.loading({ content: 'loading...', key })
   try {
  
    const {data} = await axios.delete(keyUri.BACKEND_URI +`/employee/${id} `, employee, config)
   data && message.success({ content: data.msg, key, duration: 2 });
-  //  dispatch(fetchAllEmployee());
+   dispatch(fetchAllEmployee());
     
   } catch (error) {
 
 
-//  dispatch(get_employee_Failure())
+ dispatch(get_employee_Failure())
  
   }
  };
@@ -300,7 +395,7 @@ export const fetchAllEmployee = (id) => async dispatch => {
 
 
  export const logOut = () => async dispatch =>{
-  // const key = 'logOut';
+  const key = 'logOut';
 
   try {
              
@@ -309,15 +404,17 @@ export const fetchAllEmployee = (id) => async dispatch => {
 
   } catch (error) {
 
-      // dispatch(isAuthenticateError())
+      dispatch(isAuthenticateError())
 
   }
 
 }
 
  export const createemployee = ( values) => async dispatch => {
+  console.log('//////////////////')
+  console.log(values)
 
-  // dispatch(getemployee())
+  dispatch(getemployeeactive())
   const key = 'create';
   message.loading({ content: 'loading...', key })
   try {
@@ -325,13 +422,13 @@ export const fetchAllEmployee = (id) => async dispatch => {
    const {data} = await axios.post(keyUri.BACKEND_URI +`/employee`, values, config)
 
    data && message.success({ content: data.msg, key, duration: 2 });
-  //  dispatch(fetchAllEmployee());
+   dispatch(fetchAllEmployee());
     window.location.reload()
 
   } 
   catch ({response}) {
 response.data && message.error({ content: response.data.msg, key, duration: 2 })
-//  dispatch(get_employee_Failure())
+ dispatch(get_employee_Failure())
 
   }
  };
@@ -339,24 +436,25 @@ response.data && message.error({ content: response.data.msg, key, duration: 2 })
 
 
  export const fetchOneEmployee = (id) => async dispatch => {
+  
 
-  // dispatch(getemployee())
- console.log(id);
+  dispatch(getemployeeactive())
+ 
   try {
  
    const {data} = await axios.get(keyUri.BACKEND_URI +`/employee/${id}`)
-  console.log(data);
-  //  dispatch(getCurrentSuccess(data));
+  console.log('THE EMPLOYEE',data);
+   dispatch(getCurrentSuccess(data));
   } catch (error) {
 
-//  dispatch(get_employee_Failure())
+ dispatch(get_employee_Failure())
   }
  };
 
 
  export const  updateEmployee = (id, values) => async dispatch =>{
   const key = "employee"
-  // dispatch(getemployee())
+  dispatch(getemployeeactive())
   message.loading({ content: 'loading...', key })
 
 try {
@@ -364,12 +462,12 @@ try {
     console.log(data);
     
     data && message.success({ content: data.msg, key, duration: 2 });
-    // dispatch(fetchAllemployee())
+    dispatch(fetchAllEmployee())
     window.location.reload()
 
 } catch ({response}) {
 console.log(response.data);
-    // dispatch(get_employee_Failure())
+    dispatch(get_employee_Failure())
    
 
 }
@@ -379,7 +477,7 @@ export const deleteManyEmployee = (values) => async dispatch =>{
 
   console.log(values);
   const key = 'delete';
-  // dispatch(getemployee())
+  dispatch(getemployee())
   message.loading({ content: 'loading...', key })
 
   try {
@@ -388,11 +486,11 @@ export const deleteManyEmployee = (values) => async dispatch =>{
   
       data &&  message.success({ content: data.msg, key, duration: 2 });
 
-      // dispatch(fetchAllEmployee())
+      dispatch(fetchAllEmployee())
 
   } catch (error) {
 
-// dispatch(get_employee_Failure())
+dispatch(get_employee_Failure())
 setTimeout(() => {
 
   message.error({ content: error.response.data.msg, key, duration: 2 });
@@ -404,7 +502,7 @@ setTimeout(() => {
 }
 export const fetchemplogin = (logindata) => async dispatch =>{
   const key = 'login';
-  // dispatch(getlogin())
+  dispatch(getlogin())
   message.loading({ content: 'loading...', key })
 
   try {
@@ -413,14 +511,14 @@ export const fetchemplogin = (logindata) => async dispatch =>{
       const {data} = await axios.post(keyUri.BACKEND_URI + '/empAuth', logindata, config)
      
 
-      // dispatch(getAuthenticate(data))
+      dispatch(getAuthenticate(data))
 
       localStorage.setItem('token', data.token )
       data &&  message.success({ content: data.msg, key, duration: 2 });
 
   } catch (error) {
     error && message.error({ content: error.response.data.msg, key, duration: 2 });
-    //  dispatch(isAuthenticateError())
+     dispatch(isAuthenticateError())
   }
 
 }
@@ -442,13 +540,13 @@ try {
 
   const {data} = await axios.get(keyUri.BACKEND_URI + '/empProfile',  loginConfig)
 
-  // dispatch(getUserProfile(data))
+  dispatch(getUserProfile(data))
 
 } catch (error) {
 
 
         error && message.error('Authentication Failure');
-        // dispatch(logOut())
+        dispatch(logOut())
 
 
 }

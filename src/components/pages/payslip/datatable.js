@@ -70,10 +70,10 @@ const {role } = useSelector(authenticateSelector)
           
         {
           title: 'Employee',
-          dataIndex: 'employee',
+          // dataIndex: 'employee',
           key: 'employee',
           render:(item)=>{
-            return <p className=" m-0  uppercase" > {item.full_name} </p>
+            return <p className=" m-0  uppercase" > {item.employee?.personal?.full_name} </p>
           }
         },
         {

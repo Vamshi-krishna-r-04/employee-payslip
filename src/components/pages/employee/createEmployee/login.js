@@ -13,9 +13,9 @@ export  default function Login({actionMethod,info}){
         //   return message.error("Passwords doesn't match!!!") 
         // else{
             const logindata = {
-              //  email:values.office_email,
-               password:values.password,
-               confirm_password:values.confirm_password,
+              password:values.password,
+              confirm_password:values.confirm_password,
+              email:values.office_email,
             }
             dispatch(actionMethod())
             dispatch(info(logindata))

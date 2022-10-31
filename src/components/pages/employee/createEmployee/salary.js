@@ -2,8 +2,10 @@ import {Form,InputNumber,Button} from 'antd'
 import { useDispatch } from 'react-redux'
 
 export default function Salary({actionMethod,info}){
+
     const dispatch = useDispatch()
     const [form] = Form.useForm()
+
     const onfinishSalary =(values)=>{
         const salarydata={
             salary:{
@@ -60,9 +62,6 @@ export default function Salary({actionMethod,info}){
             <InputNumber placeholder='Professional Tax'/>
         </Form.Item>
         
-
-
-
         </div>
             <div className=' float-right'>
             <Form.Item>

@@ -215,10 +215,8 @@ return(
 
  {
     role == 'employee'? 
-    <div>
+    <div className=' grid grid-cols-3 gap-3 mt-9'>
  <Select
-
-       className="shadow" 
        placeholder="select the Status"
        onChange={handleStatus}
        filterOption={(input, option) =>

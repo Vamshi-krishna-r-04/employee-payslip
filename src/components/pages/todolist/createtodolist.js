@@ -72,7 +72,10 @@ export default function CreateTodoList({cancel}){
  
     return(
         <div className='create'>
-        <Form className='create-form'
+        <Form 
+          className=' grid grid-cols-3 gap-4'
+        
+       
           onFinish={onFinish}
           onFinishFailed={onFinishFailed}>
         
@@ -91,7 +94,7 @@ export default function CreateTodoList({cancel}){
           rules={[{ required: true, message: 'Please select the priority' }]}>
             <Select
 
-              className="shadow" 
+              
               placeholder="select Priority"
               onChange={handleChangeSelect}
               filterOption={(input, option) =>

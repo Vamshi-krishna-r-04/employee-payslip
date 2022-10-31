@@ -1,5 +1,6 @@
 import {DatePicker, Form,Input,Button} from 'antd';
 import { useDispatch } from 'react-redux';
+import moment from 'moment'
 
 export default function Experience({actionMethod,info}){
     const [form] = Form.useForm();
@@ -13,8 +14,8 @@ export default function Experience({actionMethod,info}){
                 company_designation:values.company_designation,
                 company_experience:values.company_experience,
                 work_location:values.work_location,
-                work_from:values.work_from,
-                work_to:values.work_to,
+                work_from:moment(values.work_from).format(),
+                work_to:moment(values.work_to).format(),
            },
         }
         dispatch(actionMethod())
