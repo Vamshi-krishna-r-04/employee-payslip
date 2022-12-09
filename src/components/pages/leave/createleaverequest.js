@@ -5,15 +5,14 @@ import {useDispatch, useSelector} from 'react-redux'
 import { fetchAllLeave,fetchEmployeeLeave, createLeave } from "../../../api/leaveRequest";
 import { authenticateSelector } from '../../../api/authSlice';
 import io from 'socket.io-client'
+import moment from "moment";
 
 
 const layout = {
       labelCol: { span: 12 },
       wrapperCol: { span: 11 },
     };
-
-const ENDPOINT = "http://localhost:5000"
-let socket = io(ENDPOINT)
+ 
  
 export default function CreateLeaveRequest(){
     const dispatch = useDispatch();
@@ -70,14 +69,14 @@ export default function CreateLeaveRequest(){
                       name="date_from"
                       rules={[{ required: true, message: 'Please input Leave Start Date' }]}
                       >
-                <DatePicker picker="date"/>
+                <DatePicker picker="date" disabledDate = {(date)=>date && date < moment().endOf('day')}/>
                 </Form.Item>
                 <Form.Item
                       label = "To"
                       name="date_to"
                       rules={[{ required: true, message: 'Please input Leave End date' }]}
                       >
-                <DatePicker picker="date"/>
+                <DatePicker picker="date" disabledDate = {(date)=>date && date < moment().endOf('day')}/>
                 </Form.Item>
                 <Form.Item
                       label = "Reason"

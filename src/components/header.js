@@ -13,19 +13,18 @@ import Search from './shared/search'
 import { useDebounce } from "use-debounce";
 import{authenticateSelector} from '../api/authSlice'
 import { leaveRequestSelector } from '../api/leaveRequest';
+import {employeeSelector} from '../api/employee'
 
 
-import io from 'socket.io-client'
 
-const ENDPOINT = "http://localhost:5000"
-let socket = io(ENDPOINT)
 
 const { Header } = Layout;
 
 export default function HeaderMenu({collapsed, click}) {
 const  path = useLocation()
  
-const {status_count} = useSelector(leaveRequestSelector)
+const {status_count,all_leave} = useSelector(leaveRequestSelector)
+const {user} = useSelector(authenticateSelector)
 
 // const [status_count,setStatus_count ] = useState(0)
 const [notification,setNotification] = useState([])
@@ -38,11 +37,7 @@ const handleNotification =()=>{
   return(<span>Hello</span>)
 }
 
-// useEffect(()=>{
-//   socket.on('getNotification',data =>{
-//     setNotification((prev)=>[...prev,data])
-//   })
-// },[socket])
+
 
 
     return (
@@ -53,10 +48,10 @@ const handleNotification =()=>{
       </div>
 
        <div class="icon">
-        <Badge size="small" count={status_count} style={{marginTop:"-18px" ,marginRight:"8px"}}>
-        <MdNotifications onClick={() => handleNotification() } style = {{ fontSize:"28px", paddingRight:"8px", cursor:"pointer"}}  
+       <Link to = {`/dashboard/show-notification`}><Badge size="small" count={user?.notifications.length} style={{marginTop:"-18px" ,marginRight:"8px"}}>
+        <MdNotifications onClick={() => <Link></Link> } style = {{ fontSize:"28px", paddingRight:"8px", cursor:"pointer"}}  
                    className="text-brandColor text-3xl"/> 
-          </Badge>
+          </Badge></Link>
         <Dropdown 
             username="admin"
             userIcon={<LogoutOutlined />}

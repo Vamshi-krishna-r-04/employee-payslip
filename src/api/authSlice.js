@@ -40,7 +40,7 @@ export const authenticateSlice = createSlice({
       getAuthenticate: (state, {payload}) =>{
         state.loading = false;
          state.isAuthenticate = true 
-         state.user = payload.user
+         state.user = payload.employee
          state.role = payload.role
          state.token = payload.token
 
@@ -121,6 +121,7 @@ export const fetchlogin = (logindata) => async dispatch =>{
         
      
         const {data} = await axios.post(keyUri.BACKEND_URI + '/empAuth', logindata, config)
+        console.log(data)
         dispatch(getAuthenticate(data))
 
         localStorage.setItem('token', data.token )

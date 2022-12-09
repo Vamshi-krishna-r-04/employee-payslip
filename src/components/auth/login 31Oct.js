@@ -4,6 +4,7 @@ import banner from '../../images/menuIcons/office1990.png'
 import logo from '../../images/office6.png'
 import { useForm } from "react-hook-form";
 import { useSelector,useDispatch } from 'react-redux';
+import {EyeInvisibleOutlined} from '@ant-design/icons'
 
 
 export default function Login31Oct({history}){
@@ -26,6 +27,9 @@ export default function Login31Oct({history}){
 
 
     return(
+        <div className = "bg-black">
+
+        
         <div className=' flex'>
        <img class="img2" src={banner} style={{height:'100vh'}}/>
 
@@ -40,14 +44,15 @@ export default function Login31Oct({history}){
         <i></i>
         </div>
         <div class="inputBox">
-        <input {...register("password")} type="password" required="required"/>
-        <span>Password</span>
+        <input  {...register("password")} type="password" required="required"/>
+        <span>Password</span> 
         <i></i>
         </div>
         <div class="links">
         </div>
         <input type="submit" value="Login"/>
         </form>
+        </div>
         </div>
         </div>
         </div>

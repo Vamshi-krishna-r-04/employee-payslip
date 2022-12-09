@@ -28,25 +28,50 @@ import ShowCredentials from './pages/credential/show_credentials'
 import CreateEmployee from './pages/employee/createEmployee/index'
 import io from 'socket.io-client'
 import {AnimatePresence} from 'framer-motion'
+import {notification} from 'antd'
+import socket from '../socket'
+import ShowNotification from './shared/showNotifcation'
 
  
 
-const {  Content,Footer } = Layout;
+const {  Content} = Layout;
  
 
 export default function Admin({history, location}) {
     let { path } = useRouteMatch();
+    
     const [collapsed, setCollapsed] = useState(false)
-    const [theme, setTheme] = useState(false)
+    const [msg,setmsg] = useState([]) 
+
+     
 
     const dispatch = useDispatch()
     const {loading, token,  user} = useSelector(authenticateSelector)
-    const [socket,setSocket] = useState(null)
+   
+
+    const openNotification = (data) => {
+
+      const args = {
+        message: data.msg,
+        duration: 0,
+        btn:<a href={`/dashboard/leaverequest`}>View</a>
+      };
+      notification.success(args);
+    };
+
 
 useEffect(()=>{
 
     
         dispatch(fetchEmpProfile(token))
+        socket.on("employee",(data)=>{
+          console.log(data)
+          setmsg(data.leave)
+          console.log("the array is ",msg)
+        openNotification(data)
+  
+          
+        })
 }, [])
 
  
@@ -107,6 +132,8 @@ useEffect(()=>{
 <Route exact path = {`${path}/createcredentials`} component ={CreateCredential}/>
 <Route exact path = {`${path}/showCredentials/:id`} component = {ShowCredentials}/>
 <Route exact path = {`${path}/createemployee`} component ={CreateEmployee}/>
+<Route exact path = {`${path}/show-notification`} component = {ShowNotification}/>
+
 
 
  

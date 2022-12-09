@@ -2,25 +2,35 @@ import React, { useEffect,useState } from 'react'
 import { useSelector } from 'react-redux';
 import { authenticateSelector } from '../../../api/authSlice';
 import {Link} from 'react-router-dom'
+import {notification} from 'antd'
+import socket from '../../../socket'
+
 import {Card} from 'antd'
 import Sparkles from 'react-sparkle'
 
 export default function Home() {
     const {role,user} = useSelector(authenticateSelector)
-    const [quote, setQuote] = useState("");
-    const [author, setAuthor] = useState("");
-    // http://api.quotable.io/random
+    
+    // const openNotification = (data) => {
 
-    useEffect(() => {
-      fetch("https://gist.githubusercontent.com/camperbot/5a022b72e96c4c9585c32bf6a75f62d9/raw/e3c6895ce42069f0ee7e991229064f167fe8ccdc/quotes.json")
-        .then(res => res.json())
-        .then(
-          (quote) => {
-            setQuote(quote.content);  
-            setAuthor(quote.author);
-          }
-        )
-    },[]);
+    //   const args = {
+    //     message: data.msg,
+    //     duration: 5,
+    //     btn: <a href={`/dashboard/leaverequest`}>View Leave Request</a>
+    //   };
+    //   notification.success(args);
+    // };
+
+    // useEffect(() => {
+    //   socket.on("employee",(data)=>{
+    //     console.log(data)
+
+    //   openNotification(data)
+
+        
+    //   })
+       
+    // },[]);
 
     return (
          
@@ -39,16 +49,7 @@ export default function Home() {
             Profile page
           </button></Link>
 
-          <div className="card">
-         <div className="quote">
-         <Card hoverable={true} style={{border:'1px solid light-grey'}}>
-
-            <h2>{quote}</h2>
-            <small>-{author}</small>
-         </Card>
-         </div>
-         {/* <button className="btn" onClick={fetchNewQuote}>Generate New Quote</button> */}
-    </div>
+          
           </div>
      
     )
