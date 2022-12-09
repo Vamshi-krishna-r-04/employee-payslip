@@ -554,5 +554,28 @@ try {
 
 
 
+export const updateNotify = (id,values) => async dispatch =>{
+  console.log("The values are :",values)
+     const key = "notification"
+     dispatch(getemployeeactive())
+     message.loading({content:`Loading ${key}`})
+
+     try{
+      const {data} = await axios.put(keyUri.BACKEND_URI+`/updateEmpNotification/${id}`,values,config)
+      console.log(data)
+      
+      data && message.success({ content: data.msg, key, duration: 2 });
+      // dispatch(fetchAllAdmin());
+      
+      window.location.reload()
+
+
+     }
+     catch(error){
+      console.log(error)
+     }
+}
+
+
 
 export default employeeSlice.reducer;

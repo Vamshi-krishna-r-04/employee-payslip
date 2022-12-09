@@ -12,13 +12,13 @@ function App() {
   return (  
   
   <Router>
-    <main className="App">
+ 
 
    <PrivateVendorRoute path="/dashboard" component={Dashboard} />
    <Route path="/" component={Login} exact/>
    
   
-     </main>
+ 
     </Router>
   );
 }

@@ -142,7 +142,7 @@ try {
     console.log(data);
     
     data && message.success({ content: data.msg, key, duration: 2 });
-    // dispatch(fetchAllAdmin())
+    dispatch(fetchAllAdmin())
     window.location.reload()
 
 } catch ({response}) {

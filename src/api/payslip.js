@@ -161,7 +161,7 @@ try {
     console.log(data);
     
     data && message.success({ content: data.msg, key, duration: 2 });
-    // dispatch(fetchAllemployee())
+    dispatch(fetchAllPayslip())
     window.location.reload()
 
 } catch ({response}) {

@@ -19,8 +19,6 @@ const layout = {
   
 
 
-const ENDPOINT = "http://localhost:5000"
-let socket = io(ENDPOINT)
 export default function ShowLeave({current_leave}) {
     const [form] = Form.useForm();
     const [loading, setLoading] = useState(false) 
@@ -105,10 +103,10 @@ export default function ShowLeave({current_leave}) {
 
 <div className="grid grid-cols-2 gap-5">
 <div>       
-<h1>Leave From:{moment(current_leave.date_from).format("DD-MM-YYYY")}</h1>
-<h1>Leave till:{moment(current_leave.date_to).format("DD-MM-YYYY")}</h1>
-<h1>Number of Days:{moment(current_leave.date_to).format("DD") - moment(current_leave.date_from).format("DD")+1}</h1>
-<h1 className = " text-red-400">Reason:{current_leave.reason}</h1>
+<h1>Leave From:{moment(current_leave?.date_from).format("DD-MM-YYYY")}</h1>
+<h1>Leave till:{moment(current_leave?.date_to).format("DD-MM-YYYY")}</h1>
+<h1>Number of Days:{moment(current_leave?.date_to).format("DD") - moment(current_leave?.date_from).format("DD")+1}</h1>
+<h1 className = " text-red-400">Reason:{current_leave?.reason}</h1>
 
         <Form.Item
           label="Comments"

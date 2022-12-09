@@ -8,10 +8,7 @@ import CreateLeaveRequest from './createleaverequest'
 import Loader from '../../shared/loader'
 import LeaveRequestTable from './leavetable'
 import { authenticateSelector } from '../../../api/authSlice';
-
-// import io from 'socket.io-client'
-// const ENDPOINT = "http://localhost:5000"
-// let socket
+ 
 
 export default function Leave(){
   const dispatch = useDispatch()

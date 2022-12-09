@@ -6,6 +6,7 @@ import { useDispatch, useSelector } from "react-redux";
 import axios from 'axios'
 import { keyUri} from '../../../key'
 import { authenticateSelector } from '../../../api/authSlice';
+import {Link} from 'react-router-dom'
 import { fetchAllEmployee,fetchOneEmployee,employeeSelector } from '../../../api/employee';
 import { leaveRequestSelector, updateLeave } from "../../../api/leaveRequest";
 
@@ -139,7 +140,7 @@ all_employee.map((item)=>{
         columns= {columns}
         dataSource = {data}/>
 
-        <ModalForm 
+        <Link><ModalForm 
             isVisible={visibleEdit} 
             title="Leave Request"
             footer={false}
@@ -147,7 +148,7 @@ all_employee.map((item)=>{
             width="60%"
             cancel={()=>setEditModal(!visibleEdit)}>
                   <ShowLeave current_leave={current_leave} cancel={()=>setEditModal(!visibleEdit)}/>
-            </ModalForm>
+            </ModalForm></Link>
             </DataTableWrap>
     )
 }
