@@ -21,7 +21,8 @@ import {
     WalletOutlined,
     CheckCircleOutlined,
     DollarOutlined, 
-    KeyOutlined 
+    KeyOutlined,
+    BugOutlined
   } from '@ant-design/icons';
 
 
@@ -79,6 +80,11 @@ console.log(role);
           <Menu.Item key="/dashboard/leaverequest" icon={<SendOutlined  />} >   
            <Link to="/dashboard/leaverequest">Leave Request</Link> 
           </Menu.Item>
+
+
+          {<Menu.Item key="/dashboard/bug-tracker" icon={<BugOutlined />} >   
+           <Link to="/dashboard/bug-tracker" style={{fontSize:'15px'}}>Defects</Link> 
+          </Menu.Item>}
 
           {(role === 'admin') &&<Menu.Item key="/dashboard/clients" icon={<TeamOutlined />} >   
            <Link to="/dashboard/clients">Clients</Link> 

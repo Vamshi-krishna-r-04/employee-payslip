@@ -7,6 +7,10 @@ import todolistReducer from './todolist';
 import leaveRequestReducer from './leaveRequest'
 import clientReducer from './clients'
 import credentialReducer from './credential'
+import bugTrackerReducer from './bugTracker'
+import projectReducer from './project'
+
+
 
 
 export default configureStore({
@@ -20,6 +24,11 @@ export default configureStore({
      leave:leaveRequestReducer,
      client:clientReducer,
      credential:credentialReducer,
+     BugTracker:bugTrackerReducer,
+     project:projectReducer,
+
+
+
    
   },
 });

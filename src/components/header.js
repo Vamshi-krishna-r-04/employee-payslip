@@ -44,11 +44,15 @@ const handleNotification =()=>{
       <HeaderMenuWrap>
       <Header className="site-layout-background" class="header">
       <div class="text">
+      {collapsed ?
+      <MenuUnfoldOutlined className="trigger" onClick={()=>click()}/>
+       :<MenuFoldOutlined className="trigger" onClick={()=>click()}/>}  
+        
        {LastWord(path.pathname.split('-').join(' ')) }
       </div>
 
        <div class="icon">
-       <Link to = {`/dashboard/show-notification`}><Badge size="small" count={user?.notifications.length} style={{marginTop:"-18px" ,marginRight:"8px"}}>
+       <Link to = {`/dashboard/show-notification`}><Badge size="small" count={user?.notifications?.length} style={{marginTop:"-18px" ,marginRight:"8px"}}>
         <MdNotifications onClick={() => <Link></Link> } style = {{ fontSize:"28px", paddingRight:"8px", cursor:"pointer"}}  
                    className="text-brandColor text-3xl"/> 
           </Badge></Link>

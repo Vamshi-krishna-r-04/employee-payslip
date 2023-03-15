@@ -27,8 +27,6 @@ export default function CreateLeaveRequest(){
     const onFinish = (values) =>{
         console.log(values)
         const data = {
-            division:values.division,
-            nature_of_leave:values.nature_of_leave,
             date_from:values.date_from,
             date_to:values.date_to,
             reason:values.reason,
@@ -50,39 +48,25 @@ export default function CreateLeaveRequest(){
                             {...layout}
                         form={form}>
                 <Form.Item
-                      label = "Division"
-                      name="division"
-                      rules={[{ required: true, message: 'Please input Division' }]}
-                      >
-                <Input/>
-                </Form.Item>
-                <Form.Item
-                      label = "Nature of Leave"
-                      name="nature_of_leave"
-                      rules={[{ required: true, message: 'Please input Nature of Leave' }]}
-                      >
-                <Input/>
-                </Form.Item>
-                <h4>Date</h4>
-                <Form.Item
                       label = "From"
                       name="date_from"
                       rules={[{ required: true, message: 'Please input Leave Start Date' }]}
                       >
-                <DatePicker picker="date" disabledDate = {(date)=>date && date < moment().endOf('day')}/>
+                <DatePicker picker="date" disabledDate = {(date)=>date && date < moment().subtract(3,'days') }/>
                 </Form.Item>
                 <Form.Item
                       label = "To"
                       name="date_to"
                       rules={[{ required: true, message: 'Please input Leave End date' }]}
                       >
-                <DatePicker picker="date" disabledDate = {(date)=>date && date < moment().endOf('day')}/>
+                <DatePicker picker="date" disabledDate = {(date)=>date && date < moment().subtract(3,'days')}/>
                 </Form.Item>
                 <Form.Item
                       label = "Reason"
                       name="reason"
-                      rules={[{ required: true, message: 'Please input Reason' }]}
-                      >
+                      rules={[{ required: true, message: 'Please type your reason' }]}
+
+                  >
                 <Input/>
                 </Form.Item>
                 <Form.Item wrapperCol={{ span: 20, offset: 9}}>

@@ -40,9 +40,9 @@ export default function CreateTodoList({cancel}){
         
         }
        var date = new Date();
-      //  let current_date= moment(date).format('YYYY-MM-DD')
+       let current_date= moment(date).format('YYYY-MM-DD')
       //  let current_date = moment(date).format('DD-MM-YYYY')
-       let current_date = date.getDate()+"-"+(date.getMonth()+1)+"-"+ date.getFullYear();   
+      //  let current_date = date.getDate()+"-"+(date.getMonth()+1)+"-"+ date.getFullYear();   
        console.log(current_date); 
  
         const onFinish = (values) => {

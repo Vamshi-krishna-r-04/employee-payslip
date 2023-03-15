@@ -21,8 +21,8 @@ export default function ShowNotification(){
     return(
         <div>
         {
-        user?.notifications.length < 1? <div className='flex justify-center place-content-center'>No notifications</div>:
-        user?.notifications.map((item) =>
+        user?.notifications?.length < 1? <div className='flex justify-center place-content-center'>No notifications</div>:
+        user?.notifications?.map((item) =>
         <Link to = {`/dashboard/leaverequest`}>
         <div className=' grid grid-cols-2 mb-5'>
         <Card hoverable 
