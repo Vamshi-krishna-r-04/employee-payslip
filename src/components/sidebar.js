@@ -83,7 +83,7 @@ console.log(role);
 
 
           {<Menu.Item key="/dashboard/bug-tracker" icon={<BugOutlined />} >   
-           <Link to="/dashboard/bug-tracker" style={{fontSize:'15px'}}>Bug Tracker</Link> 
+           <Link to="/dashboard/bug-tracker" style={{fontSize:'15px'}}>Defects</Link> 
           </Menu.Item>}
 
           {(role === 'admin') &&<Menu.Item key="/dashboard/clients" icon={<TeamOutlined />} >   
