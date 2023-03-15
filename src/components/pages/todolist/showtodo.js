@@ -50,7 +50,7 @@ export default function TodolistTable({data}){
         console.log(id)
         let dated = id.date
         dated = new Date();
-       dated = moment(dated).format("YYYY-MM-DD")
+       dated = moment(dated).format("'YYYY-MM-DD'")
 
         let showPriority = id.priority == 1?"High":id.priority == 2?"Medium":"Low";
 
@@ -75,7 +75,7 @@ export default function TodolistTable({data}){
         console.log(id.status)
          let dated = id.date
          dated = new Date();
-       dated = moment(dated).format("YYYY-MM-DD")
+       dated = moment(dated).format("'YYYY-MM-DD'")
 
         // let current_date = moment(dated).format('DD-MM-YYYY')
         //  let current_date = dated.getDate()+"-"+(dated.getMonth()+1)+"-"+ dated.getFullYear();   
@@ -133,7 +133,7 @@ export default function TodolistTable({data}){
         
         let enddate = moment(value[1]).format('YYYY-MM-DD')
                console.log("SD",startdate,"ED",enddate)
-            axios.get(keyUri.BACKEND_URI +`/todolist?startdate=${startdate}&enddate=${enddate}`).then(({data})=>{
+            axios.get(keyUri.BACKEND_URI +`/todolist-datewise/${user?._id}?startdate=${startdate}&enddate=${enddate}`).then(({data})=>{
             console.log("Reacived data is:")
             console.log(data);
             setDate(data.todolist);

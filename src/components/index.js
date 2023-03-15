@@ -26,6 +26,7 @@ import CredentialHome from './pages/credential'
 import CreateCredential from './pages/credential/create-credential';
 import ShowCredentials from './pages/credential/show_credentials'
 import CreateEmployee from './pages/employee/createEmployee/index'
+import BugTracker from './pages/bugtracker/index'
 import io from 'socket.io-client'
 import {AnimatePresence} from 'framer-motion'
 import {notification} from 'antd'
@@ -105,17 +106,18 @@ useEffect(()=>{
         <Layout className="site-layout">
         
         <Header click={toggle} collapsed={collapsed}/>
+        
 
 
- <Content
-            className="site-layout-background pb-4"
-            style={{
-              margin: '14px 14px',
-             
-              padding:'12px 12px 12px 12px' ,
-
-              minHeight: '1100px',
-            }}>
+ 
+        <Content
+      className="site-layout-background"
+      style={{
+        margin: '24px 16px',
+        padding: 24,
+        minHeight: 1000,
+      }}
+    >
           <AnimatePresence exitBeforeEnter initial={false} >
 
         
@@ -133,6 +135,8 @@ useEffect(()=>{
 <Route exact path = {`${path}/showCredentials/:id`} component = {ShowCredentials}/>
 <Route exact path = {`${path}/createemployee`} component ={CreateEmployee}/>
 <Route exact path = {`${path}/show-notification`} component = {ShowNotification}/>
+<Route exact path = {`${path}/bug-tracker`} component = {BugTracker}/>
+
 
 
 
