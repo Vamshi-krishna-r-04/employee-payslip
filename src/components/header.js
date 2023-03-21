@@ -42,31 +42,38 @@ const handleNotification =()=>{
 
     return (
       <HeaderMenuWrap>
-      <Header className="site-layout-background" class="header">
-      <div class="text">
+      <Header className="site-layout-background"  style={{ padding: 0 }}>
+      <div class=" mr-8">
       {collapsed ?
       <MenuUnfoldOutlined className="trigger" onClick={()=>click()}/>
        :<MenuFoldOutlined className="trigger" onClick={()=>click()}/>}  
-        
+        <span className="lastword">
        {LastWord(path.pathname.split('-').join(' ')) }
-      </div>
+       </span>
+     
 
-       <div class="icon">
-       <Link to = {`/dashboard/show-notification`}><Badge size="small" count={user?.notifications?.length} style={{marginTop:"-18px" ,marginRight:"8px"}}>
-        <MdNotifications onClick={() => <Link></Link> } style = {{ fontSize:"28px", paddingRight:"8px", cursor:"pointer"}}  
+       <span class="float-right">
+       <Link to = {`/dashboard/show-notification`}><Badge size="small" count={user?.notifications?.length} style={{marginTop:"6px" ,marginRight:"9px"}}>
+        <MdNotifications onClick={() => <Link></Link> } style = {{ fontSize:"28px", paddingRight:"5px",marginRight:'12px', cursor:"pointer"}}  
                    className="text-brandColor text-3xl"/> 
           </Badge></Link>
         <Dropdown 
             username="admin"
             userIcon={<LogoutOutlined />}
             icon={<UserOutlined/>}/>
-        </div>    
+        </span> 
+        </div>   
       </Header>
 </HeaderMenuWrap>
   )
 }
 
 const HeaderMenuWrap = styled.div`
+.lastword {
+font-size:1.6rem;
+width:50%;
+text-transform:capitalize;
+}
 .n{
 
 display:flex;
@@ -80,15 +87,14 @@ button{
 }
 }
 .trigger {
-font-size: 26px;
+font-size: 20px;
 line-height: 64px;
-padding: 2rem ;
+padding: 0 24px  ;
 cursor: pointer;
 transition: color 0.3s;
-
-
-}
-
+&:hover{
+   color: #1890ff; 
+}}
 
 .ant-badge-count{
 
