@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react'
 import {useDispatch,useSelector} from 'react-redux'
-import  {Table,Space,Select} from 'antd'
+import  {Table,Button,Select} from 'antd'
 import { Link, useHistory } from 'react-router-dom'
   import { fetchAllProject,projectSelector } from '../../../api/project'
 import axios from 'axios'
@@ -20,6 +20,11 @@ function Datatable({data}) {
     const {all_projects} = useSelector(projectSelector)
     const {all_bugTracker} = useSelector(BugTrackerSelector)
     const [filter,setFilter] = useState(null)
+
+    const [status,setStatus] = useState(null)
+    const [search,setSearch] = useState(null)
+    const [projectId,setProjectId] = useState(null)
+
     const [page,setPage] = useState(1)
 
     const [statusVisible,setStatusVisible] = useState(false)
@@ -33,17 +38,37 @@ function Datatable({data}) {
 
     const filterProject = (value)=>{
          console.log(value)
-        axios.get(keyUri.BACKEND_URI +`/bugTracker/${user?._id}?project=${value}`).then(({data})=>{
-        setFilter(data) 
-        console.log(filter)
-        })
+
+                  setProjectId(value)
+
+        // axios.get(keyUri.BACKEND_URI +`/bugTracker/${user?._id}?project=${value}`).then(({data})=>{
+        // setFilter(data) 
+        // console.log(filter)
+        // })
+    }
+
+
+    const filterStatus = (value)=>{
+      setStatus(value)
+      
+    }
+
+
+    const submit =(e)=>{
+      e.preventDefault()
+      console.log("Onclick search")
+      axios.get(keyUri.BACKEND_URI +`/bugTracker/${projectId}?statusFilter=${status}`).then(({data})=>{
+        setSearch(data)
+      })
+    
+    
     }
 
     const Setstatus = (event,value)=>{
         event.preventDefault()
         console.log(value)
         setId(value?._id)   
-        value?.bug_status == 're-test' || value?.bug_status == 'completed' ?
+        value?.bug_status == 're-test' || value?.bug_status == 'completed' || value?.bug_status == 'fixed' ?
           setStatusVisible(false):setStatusVisible(true) 
     }
 
@@ -109,7 +134,7 @@ function Datatable({data}) {
     ]
   return (
     <div>
-       <Select style={{maxWidth:'90%'}} placeholder= "Select Project Name" onChange={filterProject} >
+       <Select style={{width:'180px'}} placeholder= "Select Project Name" onChange={filterProject} >
                         {
                             all_bugTracker?.map((item)=>{
                                 console.log(item)
@@ -119,7 +144,19 @@ function Datatable({data}) {
                                 }
                             })
                         }
-                    </Select>
+        </Select>
+
+        <Select style={{marginLeft:'10px',width:'180px'}} placeholder= "Select Project Status" onChange={filterStatus} >
+                         
+                                 <option value = "fixed">Fixed</option>
+                                 <option value = "New">New</option>
+                                 <option value = "completed">Completed</option>
+                                 <option value = "in-progress">In-Progress</option>
+                                 <option value = "re-test">Re-Test</option>
+                                 <option value = "re-open">Re-Open</option>                    
+          </Select> <Button onClick={(e)=>submit(e)}>Search</Button>
+
+
     <Table rowKey={record => record._id}
             rowClassName={record => record?.status != 'fixed' && "disabled-row"}
            pagination={{
@@ -136,7 +173,7 @@ function Datatable({data}) {
               }
             }
            columns= {columns}
-           dataSource = {filter?filter:data }bordered 
+           dataSource = {search?search:data }bordered 
            > 
     </Table>
     { 
