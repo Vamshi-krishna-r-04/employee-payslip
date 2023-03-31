@@ -54,7 +54,7 @@ export const  fetchAllBugTracker = () => async dispatch =>{
     try {
 
         const {data} = await axios.get(keyUri.BACKEND_URI +'/bugTracker');
-        // console.log(data)
+        console.log(data)
         dispatch(getBugTrackerSuccess(data))
 
     } catch ({response}) {

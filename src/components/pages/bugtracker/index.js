@@ -22,17 +22,19 @@ function BugTrackerIndex() {
   const [debouncedText] = useDebounce(search, 1000)
   const [filter,setFilter]=useState([])
 
-   useEffect(()=>{
-   dispatch(fetchAllBugTracker())
-  },[])
-
+  
   useEffect(()=>{
-    axios.get(keyUri.BACKEND_URI +`/bugTracker?search=${debouncedText}`).then(({data})=>{    
-    setFilter(data?.bugTracker)
-    })
-    setLoading(false)
-    }, [dispatch, debouncedText])
+    dispatch(fetchAllBugTracker())
+   },[])
 
+   
+    useEffect(()=>{
+     axios.get(keyUri.BACKEND_URI +`/bugTracker?search=${debouncedText}`).then(({data})=>{    
+       setFilter(data?.bugTracker)
+      })
+      setLoading(false)
+    }, [ debouncedText])
+     
   const searchDefect = (e) => {
     setLoading(true)
     setSearch(e.target.value)
@@ -41,9 +43,8 @@ function BugTrackerIndex() {
   return (
     <div>
       <Search placeholder="Search Defect" className="mx-3 mt-0 mb-6 float-right"  onChange={searchDefect}   style={{ width: 230 }} enterButton />
-         {
-         <BugTrackerTable data = {filter?.length >0 ?filter :all_bugTracker?.filter((item)=>item?.employee_assigned_to?._id == user?._id)}/>
-         }
+         <BugTrackerTable data = {filter?.length > 0 ?filter : all_bugTracker?.filter((item)=>item?.employee_assigned_to?._id == user?._id)}/>
+        
               
 </div>
   )
