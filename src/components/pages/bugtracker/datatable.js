@@ -31,8 +31,8 @@ function Datatable({data}) {
     const [id,setId] = useState(null)
     const {  user} = useSelector(authenticateSelector)
 
-    console.log(all_bugTracker)
-    useEffect(()=>{
+
+      useEffect(()=>{
         dispatch(fetchAllBugTracker())
     },[])
 
@@ -138,7 +138,7 @@ function Datatable({data}) {
                         {
                             all_bugTracker?.map((item)=>{
                                 console.log(item)
-                                if(item?.employee_assigned_to._id == user?._id){
+                                if(item?.employee_assigned_to?._id == user?._id){
 
                                     return <option key = {item?._id} value = {item._id}>{item?.project?.project_name}</option>
                                 }
@@ -157,7 +157,7 @@ function Datatable({data}) {
           </Select> <Button onClick={(e)=>submit(e)}>Search</Button>
 
 
-    <Table rowKey={record => record._id}
+    <Table rowKey={record => record?._id}
             rowClassName={record => record?.status != 'fixed' && "disabled-row"}
            pagination={{
                    onChange(current) {
