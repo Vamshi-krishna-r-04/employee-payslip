@@ -352,12 +352,16 @@ export const CreateFinish = () => async dispatch =>{
 
 
 
-export const fetchAllEmployee = (id) => async dispatch => {
+export const fetchAllEmployee = (user) => async dispatch => {
+
+  const name = {
+    name:"sahana"
+  }
   dispatch(getemployeeactive())
  
   try {
  
-   const {data} = await axios.get(keyUri.BACKEND_URI +`/employee`)
+   const {data} = await axios.get(keyUri.BACKEND_URI +`/employee`,[name],config)
    console.log(data);
    
    dispatch(getAll_employee_success(data));
@@ -468,6 +472,28 @@ try {
 } catch ({response}) {
 console.log(response.data);
     dispatch(get_employee_Failure())
+   
+
+}
+}
+
+ export const  updateEmployeePassword = (id, values) => async dispatch =>{
+  const key = "employee"
+  dispatch(getemployeeactive())
+  message.loading({ content: 'loading...', key })
+
+try {
+    const {data} = await axios.put(keyUri.BACKEND_URI +`/employee-password/${id}`, values, config);
+    console.log(data);
+    
+    data && message.success({ content: data.msg, key, duration: 2 });
+    dispatch(fetchAllEmployee())
+     window.location.href = "/"
+
+} catch ({response}) {
+// console.log(response.data);
+response.data && message.error({ content: response.data.msg, key, duration: 7 });
+    // dispatch(get_employee_Failure())
    
 
 }

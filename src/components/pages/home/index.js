@@ -10,7 +10,12 @@ import Sparkles from 'react-sparkle'
 
 export default function Home() {
     const {role,user} = useSelector(authenticateSelector)
+
+    console.log(role)
+    console.log(user)
     
+
+
     // const openNotification = (data) => {
 
     //   const args = {

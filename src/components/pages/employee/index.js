@@ -17,19 +17,21 @@ import {Link} from 'react-router-dom'
 const { Search } = Input;
 
 
-export default function Database() {
+export default function EmployeeIndex() {
 
   const dispatch = useDispatch()
-  const { loading ,all_employee} = useSelector(employeeSelector) 
+  const { loading ,all_employee} = useSelector(employeeSelector)
+  const {user} = useSelector(authenticateSelector)
   const { employee_id } = useSelector(authenticateSelector) 
   const [employeeAddVisible, SetEmployeeAddVisible] = useState(false)
   // const [searchvalue, setSearchvalue] = useState('')
 
-console.log(all_employee);
+console.log(user);
 
   useEffect(()=>{
+    
 
- dispatch(fetchAllEmployee())
+ dispatch(fetchAllEmployee({...user}))
     
     
      }, [dispatch])
