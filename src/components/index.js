@@ -38,7 +38,7 @@ import ShowNotification from './shared/showNotifcation'
 const {  Content} = Layout;
  
 
-export default function Admin({history, location}) {
+export default function EmployeeHomePage({history, location}) {
     let { path } = useRouteMatch();
     
     const [collapsed, setCollapsed] = useState(false)
@@ -65,6 +65,7 @@ useEffect(()=>{
 
     
         dispatch(fetchEmpProfile(token))
+        
         socket.on("employee",(data)=>{
           console.log(data)
           setmsg(data.leave)

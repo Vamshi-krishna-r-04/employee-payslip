@@ -38,11 +38,13 @@ export const authenticateSlice = createSlice({
       },
 
       getAuthenticate: (state, {payload}) =>{
+
+        console.log(payload)
         state.loading = false;
          state.isAuthenticate = true 
          state.user = payload.employee
-         state.role = payload.role
-         state.token = payload.token
+         state.role = payload.employee?.role
+         state.token = payload.accessToken
 
       },
       getFilter: (state, {payload}) =>{
@@ -52,11 +54,12 @@ export const authenticateSlice = createSlice({
   
       },
     
-      isAuthenticateError: state =>{
+      isAuthenticateError: (state,{payload}) =>{
 
         state.hasErrors = true;
         state.loading = false;
         state.isAuthenticate = false
+        state.user = payload
 
 
       },
@@ -64,8 +67,8 @@ export const authenticateSlice = createSlice({
         console.log({aaa:payload});
 
         state.loading = false;
-        state.user = payload
-        state.role = payload.role
+        state.user = payload.user
+        state.role = payload.user?.role
         state.isAuthenticate = true;
 
       } ,
@@ -124,12 +127,14 @@ export const fetchlogin = (logindata) => async dispatch =>{
         console.log(data)
         dispatch(getAuthenticate(data))
 
-        localStorage.setItem('token', data.token )
+        localStorage.setItem('token', data.accessToken )
         data &&  message.success({ content: data.msg, key, duration: 2 });
 
     } catch (error) {
+      console.log(error.response.data)
+
       error && message.error({ content: error.response.data.msg, key, duration: 2 });
-       dispatch(isAuthenticateError())
+       dispatch(isAuthenticateError(error.response.data.employee))
     }
 
 }
@@ -156,8 +161,8 @@ export const fetchEmpProfile = (token) => async dispatch =>{
 
   } catch (error) {
 
- 
-          error && message.error('Authentication Failure');
+//  console.log(error)
+          error && message.error('Authentication Failure.Session Out');
           dispatch(logOut())
 
 
