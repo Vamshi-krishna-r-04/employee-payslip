@@ -38,7 +38,7 @@ export default function Login31Oct({history}){
         }else{
             if(user){
                 
-                window.location.href = `/newPassword/${user?._id}`
+                // window.location.href = `/newPassword/${user?._id}`
             }
             else
                history.push('/')
