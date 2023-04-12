@@ -22,14 +22,14 @@ function BugTrackerIndex() {
   const [debouncedText] = useDebounce(search, 1000)
   const [filter,setFilter]=useState([])
 
-  
+   
   useEffect(()=>{
     dispatch(fetchAllBugTracker())
    },[])
 
    
     useEffect(()=>{
-     axios.get(keyUri.BACKEND_URI +`/bugTracker?search=${debouncedText}`).then(({data})=>{    
+     axios.get(keyUri.BACKEND_URI +`/bugTracker/${user?._id}?search=${debouncedText}`).then(({data})=>{    
        setFilter(data?.bugTracker)
       })
       setLoading(false)

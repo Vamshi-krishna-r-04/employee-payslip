@@ -87,6 +87,11 @@ function Datatable({data}) {
           render: text => <p className="m-0">{text.issue_type}</p>
        },
        {
+        title:'Module',
+        key:'project_module',
+        render: text => <p className="m-0">{text.project_module}</p>
+     },
+       {
             title:'Issue Description',
             key:'issue_description',
             render: text => <p className="m-0">{text.issue_description}</p>
