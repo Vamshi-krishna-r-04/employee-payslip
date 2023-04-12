@@ -63,10 +63,7 @@ console.log(role);
            <Link to="/dashboard/home">Dashboard</Link> 
           </Menu.Item>
 
-           
-            {(role === 'admin') && <Menu.Item key="/dashboard/employee" icon={<TeamOutlined />}>
-           <Link to="/dashboard/employee">Employee</Link> 
-          </Menu.Item>}
+     
 
 
           <Menu.Item key="/dashboard/payslip" icon={<DollarOutlined /> } >   
@@ -86,13 +83,9 @@ console.log(role);
            <Link to="/dashboard/bug-tracker" style={{fontSize:'15px'}}>Defects</Link> 
           </Menu.Item>
 
-          {(role === 'admin') &&<Menu.Item key="/dashboard/clients" icon={<TeamOutlined />} >   
-           <Link to="/dashboard/clients">Clients</Link> 
-          </Menu.Item>}
+          
 
-          {(role === 'admin') &&<Menu.Item key="/dashboard/credential-manager" icon={<KeyOutlined /> } >   
-           <Link to="/dashboard/credential-manager" style={{fontSize:'15px'}}>Credential Manager</Link> 
-          </Menu.Item>}
+    
 
           </Menu>
             {/* <div className="mode">

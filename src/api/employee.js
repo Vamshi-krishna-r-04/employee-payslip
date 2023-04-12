@@ -352,22 +352,22 @@ export const CreateFinish = () => async dispatch =>{
 
 
 
-export const fetchAllEmployee = (user) => async dispatch => {
+export const fetchAllEmployee = () => async dispatch => {
 
-  const name = {
-    name:"sahana"
-  }
+
   dispatch(getemployeeactive())
  
   try {
  
-   const {data} = await axios.get(keyUri.BACKEND_URI +`/employee`,[name],config)
+   const {data} = await axios.get(keyUri.BACKEND_URI +`/employee`,config)
    console.log(data);
    
    dispatch(getAll_employee_success(data));
     
   } catch (error) {
  
+    console.log("Executeed here",error)
+    message.error({ content: error.data.message, duration: 6})
  dispatch(get_employee_Failure())
 
   }

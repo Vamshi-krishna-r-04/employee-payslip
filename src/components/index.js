@@ -4,28 +4,14 @@ import styled from 'styled-components'
 import SideBar from './sidebar'
 import Header from './header'
 import {  Route, Switch, useRouteMatch } from 'react-router-dom';
-
-
 import Loader from '../components/shared/loader'
 import {fetchEmpProfile, authenticateSelector} from '../api/authSlice'
-import { empProfile } from '../api/employee';
-
-
-
-// import Home from './pages/dashboard'
-import Employee from './pages/employee';
 import Payslip from './pages/payslip';
 import {useDispatch, useSelector} from 'react-redux';
-
 import Todolist from './pages/todolist';
 import EmpProfile from './pages/empProfile';
 import Home from './pages/home/index'
 import Leave from './pages/leave'
-import Client from './pages/client'
-import CredentialHome from './pages/credential'
-import CreateCredential from './pages/credential/create-credential';
-import ShowCredentials from './pages/credential/show_credentials'
-import CreateEmployee from './pages/employee/createEmployee/index'
 import BugTracker from './pages/bugtracker/index'
 import io from 'socket.io-client'
 import {AnimatePresence} from 'framer-motion'
@@ -125,17 +111,11 @@ useEffect(()=>{
         <Switch location={location} key={location.pathname}>
  
 <Route  exact path={`${path}/home`}  component={Home} />
-<Route  exact path={`${path}/employee`}  component={Employee} />
-<Route  exact path={`${path}/payslip`}  component={Payslip} />
+ <Route  exact path={`${path}/payslip`}  component={Payslip} />
 <Route exact path ={`${path}/todolist`} component = {Todolist}/>
 <Route exact path ={`${path}/userprofile`} component ={EmpProfile}/>
 <Route exact path ={`${path}/leaverequest`} component ={Leave}/>
-<Route exact path ={`${path}/clients`} component ={Client} />
-<Route exact path = {`${path}/credential-manager`} component ={CredentialHome}/>
-<Route exact path = {`${path}/createcredentials`} component ={CreateCredential}/>
-<Route exact path = {`${path}/showCredentials/:id`} component = {ShowCredentials}/>
-<Route exact path = {`${path}/createemployee`} component ={CreateEmployee}/>
-<Route exact path = {`${path}/show-notification`} component = {ShowNotification}/>
+ <Route exact path = {`${path}/show-notification`} component = {ShowNotification}/>
 <Route exact path = {`${path}/bug-tracker`} component = {BugTracker}/>
 
 
