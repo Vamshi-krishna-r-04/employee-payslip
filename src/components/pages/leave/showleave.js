@@ -111,7 +111,7 @@ export default function ShowLeave({current_leave}) {
         <Form.Item
           label="Comments"
           name="comments"
-          rules={[{ required: true, message: 'Please input your Comments' }]}>
+          rules={[{ required: true, message: 'Please input your Comments',whitespace:true }]}>
           
           <TextArea  placeholder='please add your comment here..' />
 

@@ -64,7 +64,7 @@ export default function CreateLeaveRequest(){
                 <Form.Item
                       label = "Reason"
                       name="reason"
-                      rules={[{ required: true, message: 'Please type your reason' }]}
+                      rules={[{ required: true, message: 'Please input Reason',whitespace:true }]}
 
                   >
                 <Input/>
