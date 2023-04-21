@@ -55,12 +55,18 @@ export const payslipSelector = state => state.payslip;
 
 
 
-export const fetchAllPayslip = () => async dispatch => {
+export const fetchAllPayslip = (token) => async dispatch => {
+  const loginConfig  = {
+    headers: {
+      Authorization: `Bearer ${token}`,
+    },
+  }
+
   dispatch(getpayslip())
  
   try {
  
-   const {data} = await axios.get(keyUri.BACKEND_URI +`/payslip`)
+   const {data} = await axios.get(keyUri.BACKEND_URI +`/payslip`,loginConfig)
    console.log(data);
    
    dispatch(getAll_payslip_success(data));
@@ -136,13 +142,18 @@ response.data && message.error({ content: response.data.msg, key, duration: 2 })
  };
 
  
- export const fetchEmployeepayslip = (id,role) => async dispatch => {
+ export const fetchEmployeepayslip = (id,role,token) => async dispatch => {
+  const loginConfig  = {
+    headers: {
+      Authorization: `Bearer ${token}`,
+    },
+  }
 
   dispatch(getpayslip())
  console.log(id);
   try {
  
-   const {data} = await axios.get(keyUri.BACKEND_URI +`/payslip-employee/${id}?role=${role}`)
+   const {data} = await axios.get(keyUri.BACKEND_URI +`/payslip-employee/${id}?role=${role}`,loginConfig)
   console.log(data);
    dispatch(getAll_payslip_success(data));
   } catch (error) {
