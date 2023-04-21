@@ -20,7 +20,7 @@ export default function Database() {
 
   const dispatch = useDispatch()
   const { loading ,all_payslip} = useSelector(payslipSelector) 
-  const { user,role } = useSelector(authenticateSelector) 
+  const { user,role,token } = useSelector(authenticateSelector) 
    
  
 
@@ -28,7 +28,7 @@ export default function Database() {
   const [unsent,setUnsent] = useState([])
   useEffect(()=>{
 
-    dispatch(fetchEmployeepayslip(user?._id,role))
+    dispatch(fetchEmployeepayslip(user?._id,role,token))
 
 
   
@@ -41,8 +41,9 @@ export default function Database() {
      },[all_payslip])
 
     
+     console.log({all_payslip})
 
-     console.log(unsent)
+     console.log({unsent})
 
   const handleCancel = () => {
     SetPayslipAddVisible(false)
